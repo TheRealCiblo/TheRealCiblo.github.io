@@ -49,7 +49,7 @@
     --cx-green: #23a55a;
     --cx-blurple: #5865f2;
   }
-  [data-theme="light"] {
+  :root[data-theme="light"]:not([data-page="work"]) {
     --cx-card: rgba(0,0,0,.035);
     --cx-card-hover: rgba(0,0,0,.065);
     --cx-border: rgba(0,0,0,.10);
@@ -244,7 +244,8 @@
   .cx-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 30px -10px rgba(127,127,127,.45); }
   .cx-btn:active { transform: scale(.95); }
   .cx-btn, .pill { position: relative; }
-  .cx-btn, .pill, .hire { transition-property: transform, translate, background, box-shadow, opacity !important; }
+  .hire { transition: transform .45s var(--ease), translate .35s var(--ease), opacity .4s ease, box-shadow .4s ease, background-color .5s ease, color .5s ease; }
+  .pill { transition: transform .35s var(--ease), translate .35s var(--ease), border-color .3s ease, box-shadow .3s ease; }
   .cx-btn { overflow: hidden; }
   .cx-magnet { transition: translate .35s cubic-bezier(.2,.8,.2,1), transform .25s cubic-bezier(.3,1.6,.5,1), background .2s ease, box-shadow .25s ease; }
   .cx-ripple { position: absolute; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .25; transform: scale(0); animation: cx-ripple .6s ease-out forwards; }
@@ -275,7 +276,7 @@
     background-image: radial-gradient(420px circle at var(--mx) var(--my), rgba(255,255,255,.075), transparent 45%);
     will-change: transform;
   }
-  [data-theme="light"] .cx-tilt { background-image: radial-gradient(420px circle at var(--mx) var(--my), rgba(0,0,0,.05), transparent 45%); }
+  [data-theme="light"]:not([data-page="work"]) .cx-tilt { background-image: radial-gradient(420px circle at var(--mx) var(--my), rgba(0,0,0,.05), transparent 45%); }
   .cx-tilt.cx-tilting { transition: transform .12s linear, border-color .3s ease, box-shadow .4s ease !important; }
   .cx-tilt:hover { --ty: -6px; --s: 1.015; border-color: var(--cx-faint); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
   .cx-discord.cx-tilt:hover { box-shadow: 0 30px 70px -28px rgba(88,101,242,.6); }
@@ -283,10 +284,6 @@
   .videos > * { transition: transform .35s cubic-bezier(.3,1.4,.5,1), filter .3s ease; }
   .videos:hover > * { filter: brightness(.75); }
   .videos > *:hover { transform: translateY(-6px) scale(1.02); filter: none; }
-  .pill { transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
-  .pill:hover { transform: translateY(-2px) scale(1.04); }
-  .hire { transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
-  .hire:hover { transform: scale(1.07) rotate(-2deg); }
 
   /* ui fixes */
   :focus-visible { outline: 2px solid var(--cx-green); outline-offset: 3px; border-radius: 8px; }
@@ -299,17 +296,26 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .cx-js [data-cx-reveal], .cx-js [data-cx-reveal].cx-seen, .page.active .cx-title .cx-w, .cx-smile, .cx-banner { animation: none !important; opacity: 1 !important; }
-    .cx-btn, .cx-service, .cx-discord, .cx-link, .stat, .videos > *, .pill, .hire { transition: none !important; }
+    .cx-btn, .cx-service, .cx-discord, .cx-link, .stat, .videos > * { transition: none !important; }
   }
 
 
-  /* ---------- play buttons: force perfect centering on video cards ---------- */
-  #videos [class*="play"], #videos button {
-    display: grid !important; place-items: center !important; padding: 0 !important; line-height: 0 !important;
-    transition: scale .35s cubic-bezier(.3,1.6,.5,1), background .2s ease !important;
+  /* ---------- video cards: centered glass play button ---------- */
+  #videos .video .play {
+    position: absolute !important; inset: 0 !important; margin: auto !important;
+    width: 62px !important; height: 62px !important; padding: 0 !important;
+    transform: none !important; translate: none !important;
+    display: grid !important; place-items: center !important;
+    border-radius: 50% !important;
+    background: rgba(0,0,0,.42) !important; border: 1px solid rgba(255,255,255,.22);
+    backdrop-filter: blur(10px) saturate(1.4); -webkit-backdrop-filter: blur(10px) saturate(1.4);
+    color: #fff; z-index: 2;
+    transition: scale .4s cubic-bezier(.3,1.6,.5,1), background .25s ease, opacity .25s ease !important;
   }
-  #videos [class*="play"] svg, #videos button svg { margin: 0 !important; display: block; }
-  #videos > *:hover [class*="play"], #videos > *:hover button { scale: 1.12; }
+  #videos .video .play svg { width: 24px !important; height: 24px !important; margin: 0 !important; display: block; fill: #fff; }
+  #videos .video:hover .play { scale: 1.12; background: #ff0033 !important; border-color: transparent; }
+  #videos .video .cap { z-index: 2; }
+
 
   /* ---------- weather toggle ---------- */
   #cx-weather {
@@ -332,9 +338,6 @@
   @keyframes cx-popicon { 0% { transform: scale(.4) rotate(-40deg); } 100% { transform: none; } }
   @media (max-width: 640px) { .cx-wx-btn { bottom: 16px; left: 12px; padding: 10px 13px; } }
 
-  /* page load: soft fade for the whole body */
-  body { animation: cx-bodyin .6s ease both; }
-  @keyframes cx-bodyin { from { opacity: 0; } }
 
   /* ---------- little toast for copy buttons ---------- */
   .cx-toast {
@@ -529,7 +532,7 @@
               <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#ff0033"/><path d="M11 6l7 4-7 4z" fill="#fff"/></svg>
               YouTube
             </a>
-            <button class="pill cx-pill-discord" type="button" data-cx-copy=".ciblo." data-cx-msg="Discord username copied">
+            <button class="pill dc cx-pill-discord" type="button" data-cx-copy=".ciblo." data-cx-msg="Discord username copied">
               <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#5865f2"/><circle cx="10.5" cy="10.5" r="2" fill="#fff"/><circle cx="17.5" cy="10.5" r="2" fill="#fff"/></svg>
               Discord: .ciblo.
             </button>
@@ -709,8 +712,10 @@
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("cx-seen"); io.unobserve(e.target); } });
       }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
       var replay = function () {
-        items.forEach(function (el) { el.classList.remove("cx-seen"); io.unobserve(el); });
-        requestAnimationFrame(function () { items.forEach(function (el) { io.observe(el); }); });
+        var act = items.filter(function (el) { return el.closest(".page.active"); });
+        act.forEach(function (el) { el.classList.remove("cx-seen"); io.unobserve(el); });
+        requestAnimationFrame(function () { act.forEach(function (el) { io.observe(el); }); });
+        items.forEach(function (el) { if (!el.closest(".page.active") && !el.closest(".page.leaving")) el.classList.add("cx-seen"); });
       };
       replay();
       window.addEventListener("hashchange", function () { setTimeout(replay, 30); });
