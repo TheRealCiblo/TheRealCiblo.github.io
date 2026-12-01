@@ -54,6 +54,7 @@
   const timeEl = $("#time"), ampmEl = $("#ampm"), zoneEl = $("#zone");
   const timeFmt = new Intl.DateTimeFormat(undefined, {
     hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true, timeZoneName: "short",
+    timeZone: "America/Chicago",   // always show ciblo's time (Central), not the visitor's
   });
   function tick() {
     const now = new Date();
