@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ciblo.xyz</title>
-<meta name="description" content="ciblo — freelance editor and project creator. Minecraft videos, Unity projects and 3D animation.">
+<title>ciblo.xyz — I edit videos</title>
+<meta name="description" content="ciblo — freelance video editor for Minecraft and gaming creators. Shorts, TikToks and YouTube edits, plus Blender and Unity work. Open for new clients.">
 <meta name="theme-color" content="#000000">
 <!-- link previews (Discord, iMessage, X, etc.) — these need full https:// addresses -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ciblo.xyz">
 <meta property="og:url" content="https://www.ciblo.xyz/">
-<meta property="og:title" content="ciblo.xyz">
-<meta property="og:description" content="Freelance editor and project creator. Minecraft videos, Unity projects and 3D animation.">
+<meta property="og:title" content="ciblo.xyz — Freelance Video Editor">
+<meta property="og:description" content="Open for freelance work. Short-form and YouTube edits for Minecraft and gaming creators.">
 <meta property="og:image" content="https://www.ciblo.xyz/assets/og-image.jpg">
 <meta property="og:image:width" content="1640">
 <meta property="og:image:height" content="856">
@@ -34,6 +34,201 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/app.js" defer></script>
+
+<!-- ===== new styles (all prefixed "cx-" so they don't clash with assets/style.css) ===== -->
+<style>
+  :root {
+    --cx-card: rgba(255,255,255,.045);
+    --cx-card-hover: rgba(255,255,255,.08);
+    --cx-border: rgba(255,255,255,.10);
+    --cx-muted: rgba(255,255,255,.62);
+    --cx-faint: rgba(255,255,255,.40);
+    --cx-strong: #fff;
+    --cx-invert: #000;
+    --cx-green: #23a55a;
+    --cx-blurple: #5865f2;
+  }
+  [data-theme="light"] {
+    --cx-card: rgba(0,0,0,.035);
+    --cx-card-hover: rgba(0,0,0,.065);
+    --cx-border: rgba(0,0,0,.10);
+    --cx-muted: rgba(0,0,0,.62);
+    --cx-faint: rgba(0,0,0,.42);
+    --cx-strong: #0b0b0b;
+    --cx-invert: #fff;
+  }
+
+  /* ---------- fonts: Coolvetica (put the file in assets/fonts/) + Times New Roman ---------- */
+  @font-face {
+    font-family: "Coolvetica";
+    src: url("assets/fonts/coolvetica.woff2") format("woff2"),
+         url("assets/fonts/coolvetica.otf") format("opentype"),
+         url("assets/fonts/coolvetica.ttf") format("truetype");
+    font-weight: normal; font-style: normal; font-display: swap;
+  }
+  .cx-cool { font-family: "Coolvetica", "Helvetica Neue", Arial, sans-serif !important; font-weight: normal !important; }
+  .cx-serif { font-family: "Times New Roman", Times, serif !important; font-style: italic; font-weight: normal !important; letter-spacing: -0.01em; }
+
+  /* ---------- Home hero ---------- */
+  .cx-home {
+    width: min(920px, 92vw);
+    margin: 0 auto;
+    padding: clamp(24px, 6vh, 72px) 0 40px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    font-family: Poppins, system-ui, sans-serif;
+  }
+  .cx-home .welcome { display: none; } /* old typed line kept in the page so app.js still works */
+  .cx-status {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 16px; border-radius: 999px;
+    background: var(--cx-card); border: 1px solid var(--cx-border);
+    font: 600 13px/1 Montserrat, sans-serif; letter-spacing: .02em; color: var(--cx-muted);
+  }
+  .cx-pulse {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--cx-green); position: relative; flex: none;
+  }
+  .cx-pulse::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--cx-green);
+    animation: cx-ping 1.8s cubic-bezier(0,0,.2,1) infinite;
+  }
+  @keyframes cx-ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
+  .cx-title {
+    margin: 26px 0 0;
+    font: 800 clamp(40px, 7.5vw, 84px)/1.02 Poppins, sans-serif;
+    letter-spacing: -0.035em; color: var(--cx-strong);
+  }
+  .cx-title .cx-dim { color: var(--cx-faint); }
+  .cx-sub {
+    margin: 22px auto 0; max-width: 600px;
+    font-size: clamp(15px, 1.6vw, 18px); line-height: 1.65; color: var(--cx-muted);
+  }
+  .cx-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
+  .cx-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 24px; border-radius: 14px;
+    font: 700 15px/1 Montserrat, sans-serif; text-decoration: none;
+    color: var(--cx-strong); background: var(--cx-card); border: 1px solid var(--cx-border);
+    transition: transform .2s ease, background .2s ease;
+    cursor: pointer;
+  }
+  .cx-btn:hover { transform: translateY(-2px); background: var(--cx-card-hover); }
+  .cx-btn-primary { background: var(--cx-strong); color: var(--cx-invert); border-color: transparent; }
+  .cx-btn-primary:hover { background: var(--cx-strong); opacity: .9; }
+  .cx-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .cx-clock { margin-top: 48px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  #page-home .cx-clock .time {
+    margin: 0 !important; font: 800 clamp(26px, 3.4vw, 36px)/1 Poppins, sans-serif !important;
+    letter-spacing: -0.02em; color: var(--cx-strong);
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  #page-home .cx-clock .time .small {
+    font-size: .45em !important; color: var(--cx-faint); position: static !important; margin: 0 !important;
+  }
+  .cx-clock-label {
+    font: 600 11px/1 Montserrat, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--cx-faint);
+  }
+
+  /* ---------- Shared section bits ---------- */
+  .cx-section { margin-top: 64px; }
+  .cx-section h3 {
+    margin: 0 0 6px; font: 800 clamp(24px, 3vw, 32px)/1.15 Poppins, sans-serif; letter-spacing: -0.02em;
+  }
+  .cx-section > p { margin: 0 0 22px; color: var(--cx-muted); }
+  .cx-note { font-size: 12px; letter-spacing: .04em; color: var(--cx-faint); text-transform: none; margin-top: 6px; display: block; }
+
+  /* ---------- Services ---------- */
+  .cx-services { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .cx-service {
+    padding: 24px; border-radius: 22px; background: var(--cx-card); border: 1px solid var(--cx-border);
+    display: flex; flex-direction: column; gap: 10px; text-align: left;
+    transition: transform .25s ease, background .25s ease;
+  }
+  .cx-service:hover { transform: translateY(-3px); background: var(--cx-card-hover); }
+  .cx-service.cx-featured { border-color: var(--cx-strong); }
+  .cx-tag {
+    align-self: flex-start; padding: 4px 10px; border-radius: 999px;
+    background: var(--cx-strong); color: var(--cx-invert);
+    font: 700 11px/1.3 Montserrat, sans-serif; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .cx-service h4 { margin: 0; font: 700 18px/1.3 Montserrat, sans-serif; }
+  .cx-price { font: 800 30px/1 Poppins, sans-serif; letter-spacing: -0.02em; }
+  .cx-price small { font: 600 13px Montserrat, sans-serif; color: var(--cx-faint); letter-spacing: 0; }
+  .cx-service ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; color: var(--cx-muted); font-size: 14px; }
+  .cx-service li::before { content: "✓"; margin-right: 8px; color: var(--cx-green); font-weight: 700; }
+  .cx-services-cta { margin-top: 22px; display: flex; justify-content: center; }
+
+  /* ---------- Discord card ---------- */
+  .cx-discord {
+    margin-top: 28px; max-width: 420px; border-radius: 22px; overflow: hidden;
+    background: var(--cx-card); border: 1px solid var(--cx-border);
+    font-family: Poppins, sans-serif; text-align: left;
+  }
+  .cx-banner { height: 72px; background: linear-gradient(120deg, #5865f2, #9b59f5 55%, #23a55a); }
+  .cx-discord-body { padding: 0 20px 20px; }
+  .cx-avatar-wrap { position: relative; width: 84px; height: 84px; margin-top: -42px; }
+  .cx-avatar {
+    width: 84px; height: 84px; border-radius: 50%; object-fit: cover; display: block;
+    border: 6px solid var(--cx-invert); background: var(--cx-invert);
+  }
+  .cx-dot {
+    position: absolute; right: 2px; bottom: 2px; width: 20px; height: 20px; border-radius: 50%;
+    border: 4px solid var(--cx-invert); background: #80848e;
+  }
+  .cx-name { margin: 10px 0 0; font: 800 22px/1.2 Poppins, sans-serif; color: var(--cx-strong); }
+  .cx-handle { font-size: 14px; color: var(--cx-muted); }
+  .cx-state { font-size: 12px; color: var(--cx-faint); margin-left: 6px; }
+  .cx-activity {
+    display: none; margin-top: 14px; padding: 12px; border-radius: 14px;
+    background: var(--cx-card); border: 1px solid var(--cx-border);
+    align-items: center; gap: 12px;
+  }
+  .cx-activity.cx-show { display: flex; }
+  .cx-activity img { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex: none; }
+  .cx-activity-text { min-width: 0; }
+  .cx-activity-kind { font: 700 10px/1.3 Montserrat, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--cx-faint); }
+  .cx-activity-name { font-weight: 600; font-size: 14px; color: var(--cx-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cx-activity-detail { font-size: 12px; color: var(--cx-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cx-label { margin: 16px 0 6px; font: 700 11px/1 Montserrat, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--cx-faint); }
+  .cx-bio { margin: 0; font-size: 14px; line-height: 1.55; color: var(--cx-muted); }
+  .cx-links { display: grid; gap: 8px; }
+  .cx-link {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px;
+    background: var(--cx-card); border: 1px solid var(--cx-border);
+    color: var(--cx-strong); text-decoration: none; font-size: 14px; font-weight: 600;
+    transition: background .2s ease;
+  }
+  .cx-link:hover { background: var(--cx-card-hover); }
+  .cx-link svg { width: 20px; height: 20px; flex: none; }
+  .cx-link .cx-arrow { margin-left: auto; width: 14px; height: 14px; fill: none; stroke: var(--cx-faint); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .cx-discord-actions { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .cx-discord-actions .cx-btn { padding: 11px 16px; font-size: 14px; border-radius: 12px; }
+  .cx-btn-discord { background: var(--cx-blurple); color: #fff; border-color: transparent; }
+  .cx-btn-discord:hover { background: var(--cx-blurple); opacity: .9; }
+
+  /* ---------- Contact extras ---------- */
+  .cx-include { margin: 26px 0 0; padding: 18px 20px; border-radius: 18px; background: var(--cx-card); border: 1px solid var(--cx-border); max-width: 520px; }
+  .cx-include strong { display: block; margin-bottom: 8px; font-family: Montserrat, sans-serif; }
+  .cx-include ul { margin: 0; padding-left: 18px; color: var(--cx-muted); line-height: 1.8; font-size: 14px; }
+  .cx-pill-discord { cursor: pointer; font: inherit; }
+
+  /* ---------- tidy spacing on About / Contact ---------- */
+  #page-about .wrap, #page-contact .wrap { padding-top: clamp(16px, 4vh, 48px); }
+
+  /* ---------- little toast for copy buttons ---------- */
+  .cx-toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0;
+    padding: 10px 18px; border-radius: 999px; background: var(--cx-strong); color: var(--cx-invert);
+    font: 600 14px Montserrat, sans-serif; pointer-events: none; z-index: 9999;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .cx-toast.cx-show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cx-pulse::after { animation: none; }
+    .cx-btn, .cx-service { transition: none; }
+  }
+</style>
 </head>
 <body style="--page-delay: 0.4s">
 
@@ -58,35 +253,108 @@
 
     <!-- Home -->
     <section class="page active" id="page-home" aria-label="Home">
-      <h1 class="time">
-        <span id="time">&nbsp;</span>
-        <span class="small" id="ampm"></span>
-        <span class="small" id="zone"></span>
-      </h1>
-      <a class="welcome" href="#about" aria-label="welcome to ciblo.xyz — about me">
-        <span class="ghost" aria-hidden="true">welcome to ciblo.xyz</span>
-        <span class="typed" aria-hidden="true"><span id="typed"></span><span class="caret" id="caret"></span></span>
-      </a>
+      <div class="cx-home">
+        <div class="cx-status"><span class="cx-pulse" aria-hidden="true"></span>Open for freelance work · taking new clients</div>
+
+        <h1 class="cx-title cx-cool">I edit <span class="cx-serif">videos</span><br><span class="cx-dim">&amp; make stuff.</span></h1>
+
+        <p class="cx-sub">Shorts, TikToks and YouTube edits for Minecraft and gaming creators, plus Blender and Unity projects on the side. I'm still growing as an editor, so my prices are low and I put real effort into every video.</p>
+
+        <div class="cx-actions">
+          <a class="cx-btn cx-btn-primary" href="#contact">Hire me
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="cx-btn" href="#work">See my work &amp; prices</a>
+        </div>
+
+        <!-- clock: same IDs as before so assets/app.js keeps running it -->
+        <div class="cx-clock">
+          <div class="time" aria-label="My local time">
+            <span id="time">&nbsp;</span>
+            <span class="small" id="ampm"></span>
+            <span class="small" id="zone"></span>
+          </div>
+          <span class="cx-clock-label">my local time</span>
+        </div>
+
+        <!-- old typed line: hidden, but left here so app.js doesn't break -->
+        <a class="welcome" href="#about" aria-hidden="true" tabindex="-1">
+          <span class="ghost" aria-hidden="true">welcome to ciblo.xyz</span>
+          <span class="typed" aria-hidden="true"><span id="typed"></span><span class="caret" id="caret"></span></span>
+        </a>
+      </div>
     </section>
 
     <!-- Work -->
     <section class="page" id="page-work" aria-labelledby="work-title">
       <div class="work">
         <div class="work-head">
-          <h2 id="work-title">Work</h2>
+          <h2 id="work-title" class="cx-cool">Work</h2>
           <p>Short-form edits for Minecraft and gaming content. Tap any video to play it here.</p>
         </div>
         <div class="stats">
           <div class="stat" style="--i: 0">
             <span class="num" data-to="51652">51,652</span>
             <span class="label">views generated</span>
+            <span class="cx-note">on my own channel</span>
           </div>
           <div class="stat" style="--i: 1">
             <span class="num" data-to="1.4" data-dec="1" data-suffix="K">1.4K</span>
             <span class="label">subscribers gained</span>
+            <span class="cx-note">on my own channel</span>
           </div>
         </div>
         <div class="videos" id="videos"></div>
+
+        <!-- Services & pricing -->
+        <div class="cx-section" id="services">
+          <h3 class="cx-cool">Services &amp; <span class="cx-serif">pricing</span></h3>
+          <p>Beginner-friendly prices. Every project's a bit different, so message me and I'll give you an exact quote.</p>
+          <div class="cx-services">
+            <div class="cx-service">
+              <h4>Shorts / TikToks</h4>
+              <div class="cx-price">$10 <small>/ clip</small></div>
+              <ul>
+                <li>Up to 60 seconds</li>
+                <li>Captions, zooms &amp; SFX</li>
+                <li>Dead space cut out</li>
+              </ul>
+            </div>
+            <div class="cx-service cx-featured">
+              <span class="cx-tag">Best value</span>
+              <h4>Weekly bundle</h4>
+              <div class="cx-price">$90 <small>/ 10 shorts</small></div>
+              <ul>
+                <li>10 shorts every week</li>
+                <li>Consistent style for your channel</li>
+                <li>Priority turnaround</li>
+              </ul>
+            </div>
+            <div class="cx-service">
+              <h4>YouTube videos</h4>
+              <div class="cx-price">$50 <small>/ video</small></div>
+              <ul>
+                <li>Up to 10 minutes</li>
+                <li>Pacing, cuts, music &amp; SFX</li>
+                <li>Longer videos quoted</li>
+              </ul>
+            </div>
+            <div class="cx-service">
+              <h4>3D intros &amp; extras</h4>
+              <div class="cx-price">$25 <small>/ from</small></div>
+              <ul>
+                <li>Blender logo intros</li>
+                <li>3D thumbnail elements</li>
+                <li>Unity / VR map work</li>
+              </ul>
+            </div>
+          </div>
+          <div class="cx-services-cta">
+            <a class="cx-btn cx-btn-primary" href="#contact">Get a quote
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -94,10 +362,54 @@
     <section class="page" id="page-about" aria-labelledby="about-title">
       <div class="wrap">
         <div class="content">
-          <h2 id="about-title">About me</h2>
-          <p>Hello, my name is Ciblo. I'm a freelance editor and project creator.</p>
-          <p>I occasionally build projects in <a href="https://unity.com" target="_blank" rel="noopener">Unity</a>, and I spend plenty of time on general computer work. I've also worked in <a href="https://www.blender.org" target="_blank" rel="noopener">Blender</a>, including 3D animation.</p>
-          <p>I create <a href="https://www.youtube.com/@CibloMC" target="_blank" rel="noopener">Minecraft videos</a> along with other editing projects. If there's anything you'd like me to know, head over to the <a href="#contact">Contact</a> page.</p>
+          <h2 id="about-title" class="cx-cool">About <span class="cx-serif">me</span></h2>
+          <p>Hey, I'm Ciblo. I edit videos, mostly Minecraft and gaming content, and editing is the main thing I do.</p>
+          <p>I'm still newer to it, but my edits on <a href="https://www.youtube.com/@CibloMC" target="_blank" rel="noopener">my own channel</a> have pulled in 51K+ views and 1.4K subscribers. I focus on the basics that matter: cutting dead space, keeping the pacing tight, and adding captions and effects that fit the video.</p>
+          <p>I also work in <a href="https://www.blender.org" target="_blank" rel="noopener">Blender</a> (3D animation and intros) and <a href="https://unity.com" target="_blank" rel="noopener">Unity</a>, so I can add custom 3D touches to your videos. Got a project? Head to the <a href="#contact">Contact</a> page.</p>
+
+          <!-- Live Discord card (powered by Lanyard — see script at the bottom) -->
+          <div class="cx-discord" id="cx-discord" aria-label="My Discord profile">
+            <div class="cx-banner"></div>
+            <div class="cx-discord-body">
+              <div class="cx-avatar-wrap">
+                <img class="cx-avatar" id="cx-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="ciblo's Discord avatar" width="84" height="84">
+                <span class="cx-dot" id="cx-dot" title="offline"></span>
+              </div>
+              <div class="cx-name" id="cx-name">ciblo</div>
+              <div class="cx-handle"><span id="cx-handle">.ciblo.</span><span class="cx-state" id="cx-state"></span></div>
+
+              <div class="cx-activity" id="cx-activity">
+                <img id="cx-activity-img" alt="" hidden>
+                <div class="cx-activity-text">
+                  <div class="cx-activity-kind" id="cx-activity-kind"></div>
+                  <div class="cx-activity-name" id="cx-activity-name"></div>
+                  <div class="cx-activity-detail" id="cx-activity-detail"></div>
+                </div>
+              </div>
+
+              <div class="cx-label">Bio</div>
+              <p class="cx-bio">I edit videos &amp; make stuff. Open for freelance work, DM me!</p>
+
+              <div class="cx-label">Connections</div>
+              <div class="cx-links">
+                <a class="cx-link" href="https://www.ciblo.xyz" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                  www.ciblo.xyz
+                  <svg class="cx-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+                <a class="cx-link" href="https://www.youtube.com/@CibloMC" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#ff0033"/><path d="M11 6l7 4-7 4z" fill="#fff"/></svg>
+                  ciblo
+                  <svg class="cx-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+
+              <div class="cx-discord-actions">
+                <button class="cx-btn cx-btn-discord" type="button" data-cx-copy=".ciblo." data-cx-msg="Discord username copied">Add .ciblo. on Discord</button>
+                <a class="cx-btn" id="cx-profile" href="#" target="_blank" rel="noopener" hidden>Open profile</a>
+              </div>
+            </div>
+          </div>
         </div>
         <a class="star" href="#home" data-slide aria-label="Back to home" title="Home">
           <svg viewBox="0 0 400 400" aria-hidden="true"><use href="#asterisk" width="400" height="400"/></svg>
@@ -109,8 +421,8 @@
     <section class="page" id="page-contact" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="content">
-          <h2 id="contact-title">Contact</h2>
-          <p>For editing work, collaborations or any questions, feel free to reach out.</p>
+          <h2 id="contact-title" class="cx-cool">Contact</h2>
+          <p>Open for freelance work. Editing, collabs or questions, reach out and I'll get back to you fast.</p>
           <button class="email" type="button" data-copy="ciblobuisness@gmail.com" title="Click to copy">ciblobuisness@gmail.com</button>
           <a class="mail-link" href="mailto:ciblobuisness@gmail.com">or open it in your mail app &rarr;</a>
           <div class="pills">
@@ -118,6 +430,20 @@
               <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#ff0033"/><path d="M11 6l7 4-7 4z" fill="#fff"/></svg>
               YouTube
             </a>
+            <button class="pill cx-pill-discord" type="button" data-cx-copy=".ciblo." data-cx-msg="Discord username copied">
+              <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#5865f2"/><circle cx="10.5" cy="10.5" r="2" fill="#fff"/><circle cx="17.5" cy="10.5" r="2" fill="#fff"/></svg>
+              Discord: .ciblo.
+            </button>
+          </div>
+
+          <div class="cx-include">
+            <strong>To get a quick quote, send me:</strong>
+            <ul>
+              <li>Your channel link</li>
+              <li>What kind of edit (shorts, long-form, intro…)</li>
+              <li>How many videos and how often</li>
+              <li>Your deadline</li>
+            </ul>
           </div>
         </div>
         <a class="star" href="#home" data-slide aria-label="Back to home" title="Home">
@@ -132,6 +458,7 @@
     <nav class="footer-links" aria-label="Links">
       <a href="https://www.youtube.com/@CibloMC" target="_blank" rel="noopener">YouTube</a>
       <a href="mailto:ciblobuisness@gmail.com">Email</a>
+      <a href="#contact">Discord</a>
     </nav>
     <div class="legal">
       <span class="copy">&copy;</span><span>2026</span><span class="dot"></span><span class="brand">ciblo.xyz</span><span class="dot"></span><span>All rights reserved</span>
@@ -144,6 +471,7 @@
   </a>
 
   <div class="toast" id="toast" role="status" aria-live="polite">copied</div>
+  <div class="cx-toast" id="cx-toast" role="status" aria-live="polite"></div>
 
   <!-- the asterisk shape, drawn once and reused -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -155,6 +483,116 @@
       <rect x="-46" y="-195" width="92" height="215" transform="rotate(288)"/>
     </symbol>
   </svg>
+
+  <!-- ===== live Discord card + copy buttons (separate from assets/app.js) ===== -->
+  <script>
+  (function () {
+    /* ⬇⬇ PASTE YOUR DISCORD USER ID HERE (the long number), and join discord.gg/lanyard ⬇⬇ */
+    var DISCORD_ID = "";
+    /* ⬆⬆ ------------------------------------------------------------------------------ ⬆⬆ */
+
+    var $ = function (id) { return document.getElementById(id); };
+
+    /* ---- copy buttons ---- */
+    var toastTimer;
+    function toast(msg) {
+      var t = $("cx-toast"); if (!t) return;
+      t.textContent = msg; t.classList.add("cx-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove("cx-show"); }, 1800);
+    }
+    function copy(text) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+      return new Promise(function (res) {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta); res();
+      });
+    }
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cx-copy]"); if (!b) return;
+      copy(b.getAttribute("data-cx-copy")).then(function () { toast(b.getAttribute("data-cx-msg") || "Copied"); });
+    });
+
+    /* ---- Discord card ---- */
+    if (!/^\d{15,22}$/.test(DISCORD_ID)) return; // no ID yet: card stays as the static version
+
+    var profile = $("cx-profile");
+    if (profile) { profile.href = "https://discord.com/users/" + DISCORD_ID; profile.hidden = false; }
+
+    var COLORS = { online: "#23a55a", idle: "#f0b232", dnd: "#f23f43", offline: "#80848e" };
+    var LABELS = { online: "Online", idle: "Idle", dnd: "Do not disturb", offline: "Offline" };
+    var KINDS = { 0: "Playing", 1: "Streaming", 2: "Listening to", 3: "Watching", 5: "Competing in" };
+
+    function assetUrl(appId, key) {
+      if (!key) return "";
+      if (key.indexOf("mp:external/") === 0) return "https://media.discordapp.net/external/" + key.slice(12);
+      if (key.indexOf("spotify:") === 0) return "https://i.scdn.co/image/" + key.slice(8);
+      if (appId) return "https://cdn.discordapp.com/app-assets/" + appId + "/" + key + ".png";
+      return "";
+    }
+    function since(ms) {
+      var m = Math.floor((Date.now() - ms) / 60000);
+      if (m < 1) return "just started";
+      if (m < 60) return "for " + m + "m";
+      return "for " + Math.floor(m / 60) + "h " + (m % 60) + "m";
+    }
+
+    function render(d) {
+      var u = d.discord_user || {};
+      if (u.avatar) {
+        var ext = u.avatar.indexOf("a_") === 0 ? "gif" : "png";
+        $("cx-avatar").src = "https://cdn.discordapp.com/avatars/" + u.id + "/" + u.avatar + "." + ext + "?size=256";
+      }
+      $("cx-name").textContent = u.global_name || u.display_name || u.username || "ciblo";
+      if (u.username) $("cx-handle").textContent = u.username;
+
+      var s = d.discord_status || "offline";
+      $("cx-dot").style.background = COLORS[s] || COLORS.offline;
+      $("cx-dot").title = LABELS[s] || "Offline";
+      $("cx-state").textContent = "· " + (LABELS[s] || "Offline");
+
+      var box = $("cx-activity"), img = $("cx-activity-img");
+      var kind = "", name = "", detail = "", pic = "";
+      var acts = d.activities || [];
+      var custom = acts.filter(function (a) { return a.type === 4; })[0];
+      var main = acts.filter(function (a) { return a.type !== 4; })[0];
+
+      if (d.listening_to_spotify && d.spotify) {
+        kind = "Listening to Spotify"; name = d.spotify.song; detail = "by " + d.spotify.artist; pic = d.spotify.album_art_url;
+      } else if (main) {
+        kind = KINDS[main.type] || "Playing";
+        name = main.name;
+        detail = main.details || main.state || (main.timestamps && main.timestamps.start ? since(main.timestamps.start) : "");
+        pic = main.assets ? assetUrl(main.application_id, main.assets.large_image) : "";
+      } else if (custom && (custom.state || custom.emoji)) {
+        kind = "Status"; name = ((custom.emoji && custom.emoji.name && !custom.emoji.id) ? custom.emoji.name + " " : "") + (custom.state || "");
+      }
+
+      if (name) {
+        $("cx-activity-kind").textContent = kind;
+        $("cx-activity-name").textContent = name;
+        $("cx-activity-detail").textContent = detail;
+        if (pic) { img.src = pic; img.hidden = false; img.onerror = function () { img.hidden = true; }; }
+        else img.hidden = true;
+        box.classList.add("cx-show");
+      } else {
+        box.classList.remove("cx-show");
+      }
+    }
+
+    function load() {
+      fetch("https://api.lanyard.rest/v1/users/" + DISCORD_ID)
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.success && j.data) render(j.data); })
+        .catch(function () {});
+    }
+    load();
+    setInterval(load, 30000); // refresh every 30 seconds
+  })();
+  </script>
 
 </body>
 </html>
