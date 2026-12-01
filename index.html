@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ciblo.xyz — I edit videos</title>
-<meta name="description" content="ciblo — freelance video editor for Minecraft and gaming creators. Shorts, TikToks and YouTube edits, plus Blender and Unity work. Open for new clients.">
+<meta name="description" content="ciblo — freelance video editor. Shorts, TikToks and YouTube edits, plus Blender and Unity work. Open for new clients.">
 <meta name="theme-color" content="#000000">
 <!-- link previews (Discord, iMessage, X, etc.) — these need full https:// addresses -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ciblo.xyz">
 <meta property="og:url" content="https://www.ciblo.xyz/">
 <meta property="og:title" content="ciblo.xyz — Freelance Video Editor">
-<meta property="og:description" content="Open for freelance work. Short-form and YouTube edits for Minecraft and gaming creators.">
+<meta property="og:description" content="Open for freelance work. Short-form and YouTube edits.">
 <meta property="og:image" content="https://www.ciblo.xyz/assets/og-image.jpg">
 <meta property="og:image:width" content="1640">
 <meta property="og:image:height" content="856">
@@ -215,6 +215,68 @@
   /* ---------- tidy spacing on About / Contact ---------- */
   #page-about .wrap, #page-contact .wrap { padding-top: clamp(16px, 4vh, 48px); }
 
+  .cx-discord [hidden], .cx-btn[hidden] { display: none !important; }
+  .cx-avatar { font-size: 0; color: transparent; }
+
+
+  /* ---------- animations ---------- */
+  .page.active [data-cx-reveal] {
+    animation: cx-up .7s cubic-bezier(.2,.8,.2,1) both;
+    animation-delay: calc(var(--cx-i, 0) * 90ms + 80ms);
+  }
+  @keyframes cx-up { from { opacity: 0; transform: translateY(22px) scale(.98); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  .cx-smile { display: inline-block; color: var(--cx-faint); animation: cx-wave 2.8s ease-in-out 1.2s infinite; transform-origin: 50% 70%; }
+  @keyframes cx-wave { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(14deg); } 86% { transform: rotate(-8deg); } 94% { transform: rotate(6deg); } }
+  .cx-title .cx-serif { display: inline-block; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+  .cx-title:hover .cx-serif { transform: rotate(-4deg) scale(1.06); }
+
+  /* pop-in hovers */
+  .cx-btn { transition: transform .25s cubic-bezier(.3,1.6,.5,1), background .2s ease, box-shadow .25s ease, opacity .2s; }
+  .cx-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 30px -10px rgba(127,127,127,.45); }
+  .cx-btn:active { transform: scale(.96); }
+  .cx-btn svg { transition: transform .25s ease; }
+  .cx-btn:hover svg { transform: translate(2px,-2px); }
+  .cx-service { transition: transform .35s cubic-bezier(.3,1.4,.5,1), background .25s ease, border-color .25s ease; }
+  .cx-service:hover { transform: translateY(-6px) scale(1.02); border-color: var(--cx-faint); }
+  .cx-service li { transition: transform .2s ease; }
+  .cx-service:hover li { transform: translateX(3px); }
+  .cx-discord { transition: transform .35s cubic-bezier(.3,1.4,.5,1), box-shadow .35s ease; }
+  .cx-discord:hover { transform: translateY(-4px); box-shadow: 0 24px 60px -24px rgba(88,101,242,.55); }
+  .cx-banner { background-size: 200% 200%; animation: cx-shift 8s ease infinite; }
+  @keyframes cx-shift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  .cx-avatar { transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .cx-avatar-wrap:hover .cx-avatar { transform: scale(1.08) rotate(-6deg); }
+  .cx-link { transition: background .2s ease, transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .cx-link:hover { transform: translateX(4px); }
+  .cx-link:hover .cx-arrow { stroke: var(--cx-strong); }
+  .cx-status { transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .cx-status:hover { transform: scale(1.04); }
+  .cx-include { transition: transform .3s ease, border-color .3s ease; }
+  .cx-include:hover { transform: translateY(-3px); border-color: var(--cx-faint); }
+  .stat { transition: transform .35s cubic-bezier(.3,1.4,.5,1); }
+  .stat:hover { transform: translateY(-4px) scale(1.01); }
+  .videos > * { transition: transform .35s cubic-bezier(.3,1.4,.5,1), filter .3s ease; }
+  .videos:hover > * { filter: brightness(.75); }
+  .videos > *:hover { transform: translateY(-6px) scale(1.02); filter: none; }
+  .pill { transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .pill:hover { transform: translateY(-2px) scale(1.04); }
+  .hire { transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+  .hire:hover { transform: scale(1.07) rotate(-2deg); }
+
+  /* ui fixes */
+  :focus-visible { outline: 2px solid var(--cx-green); outline-offset: 3px; border-radius: 8px; }
+  html { scroll-behavior: smooth; }
+  ::selection { background: var(--cx-blurple); color: #fff; }
+  @media (max-width: 640px) {
+    .cx-title { font-size: clamp(38px, 12vw, 56px); }
+    .cx-actions .cx-btn { flex: 1 1 100%; justify-content: center; }
+    .cx-discord { max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .page.active [data-cx-reveal], .cx-smile, .cx-banner { animation: none !important; }
+    .cx-btn, .cx-service, .cx-discord, .cx-link, .stat, .videos > *, .pill, .hire { transition: none !important; }
+  }
+
   /* ---------- little toast for copy buttons ---------- */
   .cx-toast {
     position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0;
@@ -254,21 +316,21 @@
     <!-- Home -->
     <section class="page active" id="page-home" aria-label="Home">
       <div class="cx-home">
-        <div class="cx-status"><span class="cx-pulse" aria-hidden="true"></span>Open for freelance work · taking new clients</div>
+        <div class="cx-status" data-cx-reveal style="--cx-i:0"><span class="cx-pulse" aria-hidden="true"></span>Open for freelance work · taking new clients</div>
 
-        <h1 class="cx-title cx-cool">I edit <span class="cx-serif">videos</span><br><span class="cx-dim">&amp; make stuff.</span></h1>
+        <h1 class="cx-title cx-cool" data-cx-reveal style="--cx-i:1">i edit <span class="cx-serif">vids</span> <span class="cx-dim">ye</span> <span class="cx-smile">:)</span></h1>
 
-        <p class="cx-sub">Shorts, TikToks and YouTube edits for Minecraft and gaming creators, plus Blender and Unity projects on the side. I'm still growing as an editor, so my prices are low and I put real effort into every video.</p>
+        <p class="cx-sub" data-cx-reveal style="--cx-i:2">Shorts, TikToks and YouTube edits, plus some Blender and Unity on the side. Happy to work with new clients.</p>
 
-        <div class="cx-actions">
+        <div class="cx-actions" data-cx-reveal style="--cx-i:3">
           <a class="cx-btn cx-btn-primary" href="#contact">Hire me
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
           </a>
-          <a class="cx-btn" href="#work">See my work &amp; prices</a>
+          <a class="cx-btn" href="#work">See my work</a>
         </div>
 
         <!-- clock: same IDs as before so assets/app.js keeps running it -->
-        <div class="cx-clock">
+        <div class="cx-clock" data-cx-reveal style="--cx-i:4">
           <div class="time" aria-label="My local time">
             <span id="time">&nbsp;</span>
             <span class="small" id="ampm"></span>
@@ -288,11 +350,11 @@
     <!-- Work -->
     <section class="page" id="page-work" aria-labelledby="work-title">
       <div class="work">
-        <div class="work-head">
+        <div class="work-head" data-cx-reveal style="--cx-i:0">
           <h2 id="work-title" class="cx-cool">Work</h2>
-          <p>Short-form edits for Minecraft and gaming content. Tap any video to play it here.</p>
+          <p>Short-form edits I've made. Tap any video to play it here.</p>
         </div>
-        <div class="stats">
+        <div class="stats" data-cx-reveal style="--cx-i:1">
           <div class="stat" style="--i: 0">
             <span class="num" data-to="51652">51,652</span>
             <span class="label">views generated</span>
@@ -304,53 +366,40 @@
             <span class="cx-note">on my own channel</span>
           </div>
         </div>
-        <div class="videos" id="videos"></div>
+        <div class="videos" id="videos" data-cx-reveal style="--cx-i:2"></div>
 
-        <!-- Services & pricing -->
-        <div class="cx-section" id="services">
-          <h3 class="cx-cool">Services &amp; <span class="cx-serif">pricing</span></h3>
-          <p>Beginner-friendly prices. Every project's a bit different, so message me and I'll give you an exact quote.</p>
+        <!-- Services -->
+        <div class="cx-section" id="services" data-cx-reveal style="--cx-i:3">
+          <h3 class="cx-cool">What I <span class="cx-serif">do</span></h3>
+          <p>No set prices. Message me on email or Discord and we'll work out something that fits your budget.</p>
           <div class="cx-services">
             <div class="cx-service">
               <h4>Shorts / TikToks</h4>
-              <div class="cx-price">$10 <small>/ clip</small></div>
               <ul>
                 <li>Up to 60 seconds</li>
                 <li>Captions, zooms &amp; SFX</li>
                 <li>Dead space cut out</li>
               </ul>
             </div>
-            <div class="cx-service cx-featured">
-              <span class="cx-tag">Best value</span>
-              <h4>Weekly bundle</h4>
-              <div class="cx-price">$90 <small>/ 10 shorts</small></div>
-              <ul>
-                <li>10 shorts every week</li>
-                <li>Consistent style for your channel</li>
-                <li>Priority turnaround</li>
-              </ul>
-            </div>
             <div class="cx-service">
               <h4>YouTube videos</h4>
-              <div class="cx-price">$50 <small>/ video</small></div>
               <ul>
-                <li>Up to 10 minutes</li>
-                <li>Pacing, cuts, music &amp; SFX</li>
-                <li>Longer videos quoted</li>
+                <li>Cuts &amp; pacing</li>
+                <li>Music &amp; sound effects</li>
+                <li>Captions if you want them</li>
               </ul>
             </div>
             <div class="cx-service">
-              <h4>3D intros &amp; extras</h4>
-              <div class="cx-price">$25 <small>/ from</small></div>
+              <h4>3D &amp; extras</h4>
               <ul>
-                <li>Blender logo intros</li>
-                <li>3D thumbnail elements</li>
+                <li>Blender intros</li>
+                <li>3D thumbnail bits</li>
                 <li>Unity / VR map work</li>
               </ul>
             </div>
           </div>
           <div class="cx-services-cta">
-            <a class="cx-btn cx-btn-primary" href="#contact">Get a quote
+            <a class="cx-btn cx-btn-primary" href="#contact">Let's talk
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
             </a>
           </div>
@@ -362,17 +411,16 @@
     <section class="page" id="page-about" aria-labelledby="about-title">
       <div class="wrap">
         <div class="content">
-          <h2 id="about-title" class="cx-cool">About <span class="cx-serif">me</span></h2>
-          <p>Hey, I'm Ciblo. I edit videos, mostly Minecraft and gaming content, and editing is the main thing I do.</p>
-          <p>I'm still newer to it, but my edits on <a href="https://www.youtube.com/@CibloMC" target="_blank" rel="noopener">my own channel</a> have pulled in 51K+ views and 1.4K subscribers. I focus on the basics that matter: cutting dead space, keeping the pacing tight, and adding captions and effects that fit the video.</p>
-          <p>I also work in <a href="https://www.blender.org" target="_blank" rel="noopener">Blender</a> (3D animation and intros) and <a href="https://unity.com" target="_blank" rel="noopener">Unity</a>, so I can add custom 3D touches to your videos. Got a project? Head to the <a href="#contact">Contact</a> page.</p>
+          <h2 id="about-title" data-cx-reveal style="--cx-i:0" class="cx-cool">About <span class="cx-serif">me</span></h2>
+          <p data-cx-reveal style="--cx-i:1">Hey, I'm Ciblo. I edit videos in Premiere Pro, mostly short-form stuff. I'd say I'm around intermediate, still learning but I know my way around.</p>
+          <p data-cx-reveal style="--cx-i:2">I also mess around with <a href="https://www.blender.org" target="_blank" rel="noopener">Blender</a> and <a href="https://unity.com" target="_blank" rel="noopener">Unity</a>. Always happy to work with new people, so hit me up on the <a href="#contact">Contact</a> page.</p>
 
           <!-- Live Discord card (powered by Lanyard — see script at the bottom) -->
-          <div class="cx-discord" id="cx-discord" aria-label="My Discord profile">
+          <div class="cx-discord" id="cx-discord" data-cx-reveal style="--cx-i:3" aria-label="My Discord profile">
             <div class="cx-banner"></div>
             <div class="cx-discord-body">
               <div class="cx-avatar-wrap">
-                <img class="cx-avatar" id="cx-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="ciblo's Discord avatar" width="84" height="84">
+                <img class="cx-avatar" id="cx-avatar" src="assets/pfp.png" onerror="this.onerror=null;this.src='https://cdn.discordapp.com/embed/avatars/0.png'" alt="ciblo's Discord avatar" width="84" height="84">
                 <span class="cx-dot" id="cx-dot" title="offline"></span>
               </div>
               <div class="cx-name" id="cx-name">ciblo</div>
@@ -421,11 +469,11 @@
     <section class="page" id="page-contact" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="content">
-          <h2 id="contact-title" class="cx-cool">Contact</h2>
-          <p>Open for freelance work. Editing, collabs or questions, reach out and I'll get back to you fast.</p>
-          <button class="email" type="button" data-copy="ciblobuisness@gmail.com" title="Click to copy">ciblobuisness@gmail.com</button>
+          <h2 id="contact-title" data-cx-reveal style="--cx-i:0" class="cx-cool">Contact</h2>
+          <p data-cx-reveal style="--cx-i:1">Open for freelance work. Editing, collabs or questions, reach out and I'll get back to you fast.</p>
+          <button class="email" type="button" data-cx-reveal style="--cx-i:2" data-copy="ciblobuisness@gmail.com" title="Click to copy">ciblobuisness@gmail.com</button>
           <a class="mail-link" href="mailto:ciblobuisness@gmail.com">or open it in your mail app &rarr;</a>
-          <div class="pills">
+          <div class="pills" data-cx-reveal style="--cx-i:3">
             <a class="pill yt" href="https://www.youtube.com/@CibloMC" target="_blank" rel="noopener">
               <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#ff0033"/><path d="M11 6l7 4-7 4z" fill="#fff"/></svg>
               YouTube
@@ -436,11 +484,12 @@
             </button>
           </div>
 
-          <div class="cx-include">
+          <div class="cx-include" data-cx-reveal style="--cx-i:4">
             <strong>To get a quick quote, send me:</strong>
             <ul>
               <li>Your channel link</li>
               <li>What kind of edit (shorts, long-form, intro…)</li>
+              <li>Your budget (we can figure it out together)</li>
               <li>How many videos and how often</li>
               <li>Your deadline</li>
             </ul>
