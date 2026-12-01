@@ -339,6 +339,53 @@
   @media (max-width: 640px) { .cx-wx-btn { bottom: 16px; left: 12px; padding: 10px 13px; } }
 
 
+
+  /* ---------- scroll progress + back to top ---------- */
+  .cx-progress { position: fixed; left: 0; top: 0; height: 2px; width: 100%; z-index: 60; pointer-events: none;
+    background: linear-gradient(90deg, #5865f2, #9b59f5, #23a55a); transform-origin: 0 50%; transform: scaleX(0); opacity: 0; transition: opacity .3s ease; }
+  .cx-progress.cx-on { opacity: 1; }
+  .cx-top { position: fixed; right: var(--pad-x, 16px); bottom: calc(7rem + env(safe-area-inset-bottom)); z-index: 49;
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+    background: var(--surface, #121212); border: 1px solid var(--line, #2a2a2a); color: var(--fg, #fff);
+    opacity: 0; scale: .6; pointer-events: none; transition: opacity .35s ease, scale .45s cubic-bezier(.3,1.6,.5,1), translate .35s ease; }
+  .cx-top.cx-on { opacity: 1; scale: 1; pointer-events: auto; }
+  .cx-top:hover { translate: 0 -3px; }
+  .cx-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- quick menu (Ctrl/⌘ K) ---------- */
+  .cx-k-chip { position: fixed; left: 20px; bottom: 74px; z-index: 30; display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 11px; border-radius: 10px; cursor: pointer; background: var(--cx-card); border: 1px solid var(--cx-border);
+    color: var(--cx-muted); font: 700 11px/1 Montserrat, sans-serif; letter-spacing: .04em;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    transition: transform .3s cubic-bezier(.3,1.6,.5,1), color .2s ease; }
+  .cx-k-chip:hover { transform: translateY(-2px) scale(1.05); color: var(--cx-strong); }
+  .cx-k-chip kbd, .cx-pal kbd { font: 700 10px/1 Montserrat, sans-serif; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--cx-border); background: var(--cx-card); color: var(--cx-muted); }
+  @media (max-width: 640px) { .cx-k-chip { bottom: 66px; left: 12px; } }
+
+  .cx-pal-wrap { position: fixed; inset: 0; z-index: 9000; display: none; align-items: flex-start; justify-content: center;
+    padding-top: 16vh; background: rgba(0,0,0,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .cx-pal-wrap.cx-open { display: flex; animation: cx-fade .25s ease; }
+  @keyframes cx-fade { from { opacity: 0; } }
+  .cx-pal { width: min(560px, 92vw); border-radius: 20px; overflow: hidden; color: var(--fg, #fff);
+    background: var(--surface, #121212); border: 1px solid var(--line, #2a2a2a); box-shadow: 0 40px 100px -20px rgba(0,0,0,.7);
+    animation: cx-palin .4s cubic-bezier(.2,.9,.25,1.1); font-family: Poppins, sans-serif; }
+  @keyframes cx-palin { from { opacity: 0; transform: translateY(-14px) scale(.96); filter: blur(6px); } }
+  .cx-pal input { width: 100%; padding: 18px 20px; border: 0; border-bottom: 1px solid var(--line, #2a2a2a); outline: none;
+    background: transparent; color: inherit; font: 500 16px Poppins, sans-serif; user-select: text; }
+  .cx-pal input::placeholder { color: var(--muted, #8f8f8f); }
+  .cx-pal ul { list-style: none; margin: 0; padding: 8px; max-height: 50vh; overflow: auto; }
+  .cx-pal li { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; cursor: pointer;
+    color: var(--text, #b5b5b5); font-size: 14px; transition: background .15s ease, color .15s ease, padding .2s ease; }
+  .cx-pal li .cx-ico { width: 22px; text-align: center; font-size: 15px; }
+  .cx-pal li kbd { margin-left: auto; }
+  .cx-pal li.cx-act { background: var(--cx-card-hover); color: var(--fg, #fff); padding-left: 16px; }
+  .cx-pal .cx-empty { padding: 18px; text-align: center; color: var(--muted, #8f8f8f); font-size: 14px; }
+  .cx-pal-foot { display: flex; gap: 14px; padding: 10px 16px; border-top: 1px solid var(--line, #2a2a2a); color: var(--muted, #8f8f8f); font: 600 11px Montserrat, sans-serif; }
+
+  /* confetti layer */
+  #cx-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9500; }
+  .cx-smile { cursor: pointer; }
+
   /* ---------- little toast for copy buttons ---------- */
   .cx-toast {
     position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0;
@@ -575,6 +622,19 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite">copied</div>
   <div class="cx-toast" id="cx-toast" role="status" aria-live="polite"></div>
+
+  <!-- extras: scroll bar, back to top, quick menu, confetti -->
+  <div class="cx-progress" id="cx-progress" aria-hidden="true"></div>
+  <button class="cx-top" id="cx-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <button class="cx-k-chip" id="cx-k-chip" type="button" aria-label="Open quick menu"><kbd id="cx-k-key">Ctrl K</kbd> quick menu</button>
+  <div class="cx-pal-wrap" id="cx-pal-wrap" role="dialog" aria-modal="true" aria-label="Quick menu">
+    <div class="cx-pal">
+      <input id="cx-pal-input" type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" aria-label="Search commands">
+      <ul id="cx-pal-list" role="listbox"></ul>
+      <div class="cx-pal-foot"><span><kbd>↑↓</kbd> move</span><span><kbd>Enter</kbd> select</span><span><kbd>Esc</kbd> close</span></div>
+    </div>
+  </div>
+  <canvas id="cx-fx" aria-hidden="true"></canvas>
 
   <!-- weather: tap to cycle off / rain / snow. move your cursor around, it's an umbrella -->
   <canvas id="cx-weather" aria-hidden="true"></canvas>
@@ -887,6 +947,154 @@
 
     if (matchMedia("(prefers-reduced-motion: reduce)").matches && mode !== "off") mode = "off";
     set(mode, false);
+  })();
+  </script>
+
+  <!-- ===== extras: quick menu, keyboard shortcuts, confetti, scroll bar, back to top, tab title ===== -->
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var EMAIL = "ciblobuisness@gmail.com", DISCORD = ".ciblo.", YT = "https://www.youtube.com/@CibloMC";
+
+    function toast(msg) {
+      var t = $("cx-toast"); if (!t) return;
+      t.textContent = msg; t.classList.add("cx-show");
+      clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove("cx-show"); }, 1800);
+    }
+    function copy(text, msg) {
+      (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(text) : Promise.reject())
+        .catch(function () { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); })
+        .then(function () { toast(msg); });
+    }
+
+    /* ---- confetti (physics: gravity, drag, spin, bounces off the bottom) ---- */
+    var fx = $("cx-fx"), c = fx.getContext("2d"), parts = [], running = false, DPR = 1;
+    var COLORS = ["#5865f2", "#9b59f5", "#23a55a", "#ff0033", "#f0b232", "#ffffff"];
+    function fxSize() { DPR = Math.min(devicePixelRatio || 1, 2); fx.width = innerWidth * DPR; fx.height = innerHeight * DPR; c.setTransform(DPR, 0, 0, DPR, 0, 0); }
+    fxSize(); addEventListener("resize", fxSize);
+    function burst(x, y, n) {
+      if (reduce) return;
+      n = n || 70;
+      for (var i = 0; i < n; i++) {
+        var a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.1, v = 6 + Math.random() * 9;
+        parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 5 + Math.random() * 6, h: 3 + Math.random() * 4,
+          r: Math.random() * 6.28, vr: (Math.random() - .5) * .4, col: COLORS[i % COLORS.length], life: 1, bounced: 0 });
+      }
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    }
+    function tick() {
+      c.clearRect(0, 0, innerWidth, innerHeight);
+      for (var i = parts.length - 1; i >= 0; i--) {
+        var p = parts[i];
+        p.vy += .32; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        if (p.y > innerHeight - 4 && p.vy > 0) { p.y = innerHeight - 4; p.vy *= -.45; p.vx *= .7; p.bounced++; }
+        if (p.bounced > 2) p.life -= .03;
+        if (p.life <= 0 || p.x < -40 || p.x > innerWidth + 40) { parts.splice(i, 1); continue; }
+        c.save(); c.globalAlpha = p.life; c.translate(p.x, p.y); c.rotate(p.r);
+        c.fillStyle = p.col; c.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(p.r * 2)), p.w, p.h * Math.abs(Math.cos(p.r * 2)) + .5);
+        c.restore();
+      }
+      if (parts.length) requestAnimationFrame(tick); else { running = false; c.clearRect(0, 0, innerWidth, innerHeight); }
+    }
+    window.cxConfetti = burst;
+
+    // confetti when you click the smiley or copy my email / discord
+    document.addEventListener("click", function (e) {
+      if (e.target.closest(".cx-smile")) { burst(e.clientX, e.clientY, 90); return; }
+      if (e.target.closest("[data-copy], [data-cx-copy]")) burst(e.clientX, e.clientY, 45);
+    });
+
+    /* ---- go to a page (uses the site's own hash routing) ---- */
+    function go(page) { if (location.hash !== "#" + page) location.hash = page; }
+
+    /* ---- quick menu ---- */
+    var wrap = $("cx-pal-wrap"), input = $("cx-pal-input"), list = $("cx-pal-list"), chip = $("cx-k-chip");
+    var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    $("cx-k-key").textContent = mac ? "⌘ K" : "Ctrl K";
+    var CMDS = [
+      { ico: "🏠", label: "Go to Home", key: "1", run: function () { go("home"); } },
+      { ico: "🎬", label: "Go to Work", key: "2", run: function () { go("work"); } },
+      { ico: "👋", label: "Go to About", key: "3", run: function () { go("about"); } },
+      { ico: "✉️", label: "Go to Contact", key: "4", run: function () { go("contact"); } },
+      { ico: "📋", label: "Copy email", run: function () { copy(EMAIL, "Email copied"); burst(innerWidth / 2, innerHeight * .4, 50); } },
+      { ico: "💬", label: "Copy Discord username", run: function () { copy(DISCORD, "Discord username copied"); burst(innerWidth / 2, innerHeight * .4, 50); } },
+      { ico: "📨", label: "Send me an email", run: function () { location.href = "mailto:" + EMAIL; } },
+      { ico: "▶️", label: "Open my YouTube", run: function () { open(YT, "_blank", "noopener"); } },
+      { ico: "🌓", label: "Toggle light / dark", key: "T", run: function () { var b = $("theme"); if (b) b.click(); } },
+      { ico: "🌧️", label: "Change weather", key: "W", run: function () { var b = $("cx-wx-btn"); if (b) b.click(); } },
+      { ico: "⬆️", label: "Back to top", run: function () { scrollTo({ top: 0, behavior: "smooth" }); } },
+      { ico: "🎉", label: "Confetti!", key: "C", run: function () { burst(innerWidth / 2, innerHeight * .6, 120); } }
+    ];
+    var shown = [], act = 0, lastFocus = null;
+    function render() {
+      var q = input.value.trim().toLowerCase();
+      shown = CMDS.filter(function (cmd) { return !q || cmd.label.toLowerCase().indexOf(q) > -1 || q.split(" ").every(function (w) { return cmd.label.toLowerCase().indexOf(w) > -1; }); });
+      if (act >= shown.length) act = Math.max(0, shown.length - 1);
+      list.innerHTML = "";
+      if (!shown.length) { var e = document.createElement("li"); e.className = "cx-empty"; e.textContent = "Nothing found"; list.appendChild(e); return; }
+      shown.forEach(function (cmd, i) {
+        var li = document.createElement("li"); li.setAttribute("role", "option");
+        if (i === act) li.className = "cx-act";
+        var ic = document.createElement("span"); ic.className = "cx-ico"; ic.textContent = cmd.ico;
+        var tx = document.createElement("span"); tx.textContent = cmd.label;
+        li.append(ic, tx);
+        if (cmd.key) { var k = document.createElement("kbd"); k.textContent = cmd.key; li.appendChild(k); }
+        li.addEventListener("mousemove", function () { if (act !== i) { act = i; mark(); } });
+        li.addEventListener("click", function () { runIt(i); });
+        list.appendChild(li);
+      });
+    }
+    function mark() { [].forEach.call(list.children, function (li, i) { li.classList.toggle("cx-act", i === act); if (i === act) li.scrollIntoView({ block: "nearest" }); }); }
+    function openPal() { lastFocus = document.activeElement; input.value = ""; act = 0; render(); wrap.classList.add("cx-open"); setTimeout(function () { input.focus(); }, 10); }
+    function closePal() { wrap.classList.remove("cx-open"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+    function runIt(i) { var cmd = shown[i]; if (!cmd) return; closePal(); setTimeout(cmd.run, 60); }
+    chip.addEventListener("click", openPal);
+    wrap.addEventListener("click", function (e) { if (e.target === wrap) closePal(); });
+    input.addEventListener("input", function () { act = 0; render(); });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); act = (act + 1) % Math.max(shown.length, 1); mark(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); act = (act - 1 + shown.length) % Math.max(shown.length, 1); mark(); }
+      else if (e.key === "Enter") { e.preventDefault(); runIt(act); }
+      else if (e.key === "Escape") { e.preventDefault(); closePal(); }
+    });
+
+    /* ---- keyboard shortcuts ---- */
+    var hinted = false;
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); wrap.classList.contains("cx-open") ? closePal() : openPal(); return; }
+      if (wrap.classList.contains("cx-open") || e.ctrlKey || e.metaKey || e.altKey) return;
+      var tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || e.target.isContentEditable) return;
+      var k = e.key.toLowerCase();
+      var map = { "1": "home", "2": "work", "3": "about", "4": "contact" };
+      if (map[k]) { go(map[k]); if (!hinted) { hinted = true; toast("tip: " + (mac ? "⌘" : "Ctrl") + "+K opens the quick menu"); } }
+      else if (k === "t") { var b = $("theme"); if (b) b.click(); }
+      else if (k === "w") { var w = $("cx-wx-btn"); if (w) w.click(); }
+      else if (k === "c") burst(innerWidth / 2, innerHeight * .6, 120);
+      else if (k === "/") { e.preventDefault(); openPal(); }
+    });
+
+    /* ---- scroll progress + back to top ---- */
+    var bar = $("cx-progress"), top = $("cx-top"), ticking = false;
+    function onScroll() {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - innerHeight, y = scrollY;
+      bar.classList.toggle("cx-on", max > 60 && y > 4);
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+      top.classList.toggle("cx-on", y > 500);
+    }
+    addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    addEventListener("hashchange", function () { setTimeout(onScroll, 50); });
+    top.addEventListener("click", function () { scrollTo({ top: 0, behavior: "smooth" }); });
+    onScroll();
+
+    /* ---- tab title when someone switches away ---- */
+    var saved = "";
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { saved = document.title; document.title = "come back :("; }
+      else if (saved) { document.title = "welcome back :)"; setTimeout(function () { if (!document.hidden) document.title = saved; }, 1400); }
+    });
   })();
   </script>
 
