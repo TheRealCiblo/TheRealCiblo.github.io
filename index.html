@@ -306,10 +306,10 @@
   /* ---------- play buttons: force perfect centering on video cards ---------- */
   #videos [class*="play"], #videos button {
     display: grid !important; place-items: center !important; padding: 0 !important; line-height: 0 !important;
-    transition: transform .35s cubic-bezier(.3,1.6,.5,1), background .2s ease !important;
+    transition: scale .35s cubic-bezier(.3,1.6,.5,1), background .2s ease !important;
   }
   #videos [class*="play"] svg, #videos button svg { margin: 0 !important; display: block; }
-  #videos > *:hover [class*="play"], #videos > *:hover button { transform: scale(1.12); }
+  #videos > *:hover [class*="play"], #videos > *:hover button { scale: 1.12; }
 
   /* ---------- weather toggle ---------- */
   #cx-weather {
