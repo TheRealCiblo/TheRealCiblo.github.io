@@ -138,6 +138,17 @@
   .cx-section > p { margin: 0 0 22px; color: var(--cx-muted); }
   .cx-note { font-size: 12px; letter-spacing: .04em; color: var(--cx-faint); text-transform: none; margin-top: 6px; display: block; }
 
+  /* ---------- 0823k scene ---------- */
+  .cx-scene { max-width: 820px; border-radius: 22px; overflow: hidden; background: var(--cx-card); border: 1px solid var(--cx-border); text-align: left; }
+  .cx-scene-video { display: block; width: 100%; aspect-ratio: 1638 / 920; background: #000; }
+  .cx-scene-credit { display: flex; align-items: center; gap: 12px; padding: 14px 16px; color: var(--cx-strong); text-decoration: none; transition: background .2s ease; }
+  .cx-scene-credit:hover { background: var(--cx-card-hover); }
+  .cx-scene-credit img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
+  .cx-scene-credit span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .cx-scene-credit strong { font: 700 15px/1.2 Montserrat, sans-serif; }
+  .cx-scene-credit small { font-size: 12px; color: var(--cx-muted); }
+  .cx-scene-credit svg { margin-left: auto; width: 16px; height: 16px; fill: none; stroke: var(--cx-faint); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
   /* ---------- Services ---------- */
   .cx-services { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   .cx-service {
@@ -465,7 +476,7 @@
         </div>
         <div class="stats" data-cx-reveal style="--cx-i:1">
           <div class="stat cx-tilt" style="--i: 0">
-            <span class="num" data-to="51652">51,652</span>
+            <span class="num" data-to="140" data-suffix="K">140K</span>
             <span class="label">views generated</span>
             <span class="cx-note">on my own channel</span>
           </div>
@@ -477,8 +488,21 @@
         </div>
         <div class="videos" id="videos" data-cx-reveal style="--cx-i:2"></div>
 
+        <!-- 0823k scene -->
+        <div class="cx-section" id="scene" data-cx-reveal style="--cx-i:3">
+          <h3 class="cx-cool">0823k scene <span class="cx-serif">| hand animated by ciblo</span></h3>
+          <div class="cx-scene">
+            <video class="cx-scene-video" src="assets/0823k-scene.mp4" poster="assets/0823k-scene-poster.jpg" controls playsinline preload="metadata"></video>
+            <a class="cx-scene-credit" href="https://www.youtube.com/@0823k" target="_blank" rel="noopener">
+              <img src="assets/0823k-pfp.jpg" alt="0823k's YouTube profile picture" width="44" height="44">
+              <span><strong>0823k</strong><small>@0823k on YouTube</small></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </div>
+
         <!-- Services -->
-        <div class="cx-section" id="services" data-cx-reveal style="--cx-i:3">
+        <div class="cx-section" id="services" data-cx-reveal style="--cx-i:4">
           <h3 class="cx-cool">What I <span class="cx-serif">do</span></h3>
           <p>No set prices. Message me on email or Discord and we'll work out something that fits your budget.</p>
           <div class="cx-services">
@@ -841,7 +865,7 @@
       cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
     // surfaces things can hit: tops of cards, buttons and the headline on the current page
-    var SEL = ".page.active .cx-btn, .page.active .cx-service, .page.active .stat, .page.active .cx-discord, .page.active .cx-include, .page.active .cx-status, .page.active .pill, .page.active #videos > *, .page.active .cx-title, .page.active .email, .hire, .cx-wx-btn";
+    var SEL = ".page.active .cx-btn, .page.active .cx-service, .page.active .stat, .page.active .cx-discord, .page.active .cx-include, .page.active .cx-status, .page.active .pill, .page.active #videos > *, .page.active .cx-scene, .page.active .cx-title, .page.active .email, .hire, .cx-wx-btn";
     function scan() {
       rects = [];
       document.querySelectorAll(SEL).forEach(function (el) {
